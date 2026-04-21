@@ -1,0 +1,4 @@
+Lambda,Test Accuracy (%),Sparsity Level (%)
+0.0001,56.66,0.0
+0.001,57.14,0.0
+0.01,56.55,0.0

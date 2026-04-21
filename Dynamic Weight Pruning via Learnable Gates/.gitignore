@@ -1,0 +1,37 @@
+# Data and downloaded archives
+data/
+*.tar.gz
+*.zip
+
+# Training outputs and checkpoints
+outputs/
+*.pth
+*.pt
+*.ckpt
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+*.egg
+
+# Test and notebook caches
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
