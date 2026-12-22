@@ -109,3 +109,9 @@ Tests verify: output shapes, gradient flow to weights and gates, pruning behavio
 ## License
 
 This project was created for the Tredence Analytics Self-Pruning Neural Network challenge.
+
+## Offline layer checks
+
+From the repository root, use a fresh Python environment with PyTorch, NumPy, matplotlib, tqdm, pandas, tabulate and pytest. Run `python -m pytest -q tests`. The layer and synthetic integration tests do not load CIFAR-10. Install a torchvision build compatible with your PyTorch installation before running `python solution.py` to train. The dataset download requires internet access.
+
+The threshold measures small sigmoid gates. To establish actual pruning benefits, materialize zeros, re-evaluate on the same test set and measure serialized bytes and warmed latency on identical hardware.
