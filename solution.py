@@ -28,8 +28,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, random_split
-import torchvision
-import torchvision.transforms as transforms
+
 
 # ===========================================================
 # DEVICE CONFIGURATION
@@ -217,6 +216,8 @@ def get_dataloaders(batch_size: int = 256, val_split: float = 0.1):
     MEAN = (0.4914, 0.4822, 0.4465)
     STD = (0.2470, 0.2435, 0.2616)
 
+    import torchvision
+    import torchvision.transforms as transforms
     train_tf = transforms.Compose([
         transforms.RandomHorizontalFlip(p=0.5),
         transforms.RandomCrop(32, padding=4),
