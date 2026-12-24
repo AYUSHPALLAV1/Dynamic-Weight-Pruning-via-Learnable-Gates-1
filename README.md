@@ -115,3 +115,7 @@ This project was created for the Tredence Analytics Self-Pruning Neural Network 
 From the repository root, use a fresh Python environment with PyTorch, NumPy, matplotlib, tqdm, pandas, tabulate and pytest. Run `python -m pytest -q tests`. The layer and synthetic integration tests do not load CIFAR-10. Install a torchvision build compatible with your PyTorch installation before running `python solution.py` to train. The dataset download requires internet access.
 
 The threshold measures small sigmoid gates. To establish actual pruning benefits, materialize zeros, re-evaluate on the same test set and measure serialized bytes and warmed latency on identical hardware.
+
+## CPU hard-mask experiment
+
+Install scikit-learn alongside the project dependencies and run `python hard_mask.py`. This trains one PrunableLinear on sklearn digits (80/20 stratified split, seed 42). It folds the learned sigmoid gates into the weights, checks logit equivalence, then zeros weights below the median gate. Compare held-out accuracy, exact zeros, serialized state bytes and median single-thread batch time across 31 calls. Both exported layers use dense storage. Removing gate computation can help independently of sparsity. This small experiment does not reproduce the CIFAR-10 sweep.
